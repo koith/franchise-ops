@@ -6,9 +6,9 @@ for(const viewport of [{width:393,height:852},{width:1440,height:1000}]){
   await page.setViewportSize(viewport);
   const failures=[];page.on('pageerror',e=>failures.push(e.message));
   const outgoing=[];page.on('request',r=>{if(r.url().includes('.supabase.co'))outgoing.push(r.url())});
-  await page.goto(base+'/?tenant=sample#pos');
+  await page.goto(base+'/?tenant=sample-v005#pos');
   await expect(page.locator('#empGrid')).toContainText('샘플 직원',{timeout:60000});
-  await expect(page.locator('#appVersion')).toContainText('v0.04');
+  await expect(page.locator('#appVersion')).toContainText('v0.05');
   expect(outgoing.every(u=>u.startsWith('https://xkeowpbbsllfuauifdqb.supabase.co/'))).toBeTruthy();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
   const layout=await page.locator('#empGrid').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns,display:getComputedStyle(e).display}));
@@ -20,9 +20,9 @@ for(const viewport of [{width:393,height:852},{width:1440,height:1000}]){
   await page.locator('#empGrid .emp').first().click();
   await expect(page.locator('#padVeil')).toHaveClass(/show/);
   await page.locator('#padCancel').click();
-  await page.locator('#hqHome').click();
+  await page.goto(base+'/?tenant=sample-v005&mode=hq#dashboard');
   await expect(page.locator('#view')).toContainText('관리자 로그인');
-  await page.goto(base+'/?tenant=qa-isolation#pos');
+  await page.goto(base+'/?tenant=qa-v005#pos');
   await expect(page.locator('#empGrid')).toContainText('격리 검증 직원',{timeout:60000});
   await expect(page.locator('#empGrid')).not.toContainText('샘플 직원');
   expect(failures).toEqual([]);

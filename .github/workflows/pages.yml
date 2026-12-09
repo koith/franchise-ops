@@ -23,6 +23,7 @@ jobs:
       - run: npm test
       - run: node qa/port-contract.mjs
       - name: Browser interaction QA
+        if: always()
         timeout-minutes: 12
         run: |
           npm install --no-save @playwright/test@1.55.0

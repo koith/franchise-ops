@@ -10,7 +10,7 @@ test('authenticated original administrator workflows on isolated tenant',async({
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  try{
   await page.setViewportSize({width:393,height:852});
-  await page.goto('http://127.0.0.1:4173/?tenant=qa-isolation#dashboard');
+  await page.goto('http://127.0.0.1:4173/?tenant=qa-v005#dashboard');
   await page.locator('#loginEmail').fill(account.email);await page.locator('#loginPw').fill(account.password);await page.locator('#loginBtn').click();
   await expect(page.locator('.hq-store-panel')).toContainText('격리 검증점',{timeout:30000});
   await page.locator('.hq-store-panel button').first().click();
@@ -18,7 +18,7 @@ test('authenticated original administrator workflows on isolated tenant',async({
   for(const width of [393,1440]){
   await page.setViewportSize({width,height:width===393?852:1000});
   for(const route of ['admin','pay','hours','report','sales','inventory']){
-   await page.goto('http://127.0.0.1:4173/?tenant=qa-isolation#'+route);
+   await page.goto('http://127.0.0.1:4173/?tenant=qa-v005#'+route);
    await expect(page.locator('#view')).not.toBeEmpty();
    await expect(page.locator('.admin-subtabs')).toBeVisible({timeout:20000});
    await expect(page.locator('#loginEmail')).toHaveCount(0);
@@ -47,7 +47,7 @@ test('authenticated original administrator workflows on isolated tenant',async({
   }
   }
   for(const name of ['actual_attendance','employment_contracts','daily_schedule','monthly_schedule','substitution','attendance_review']){
-   await page.goto('http://127.0.0.1:4173/'+name+'.html?tenant=qa-isolation');
+   await page.goto('http://127.0.0.1:4173/'+name+'.html?tenant=qa-v005');
    await page.waitForLoadState('networkidle',{timeout:30000});
    await expect(page.locator('body')).not.toBeEmpty();
    await expect(page.locator('body')).not.toContainText('TENANT_NOT_FOUND');
@@ -61,6 +61,7 @@ test('authenticated original administrator workflows on isolated tenant',async({
     const employee=page.locator('select').first();
     const option=await employee.locator('option').filter({hasText:'격리 검증 직원'}).getAttribute('value');
     await employee.selectOption(option);
+    await expect(page.locator('#newPeriod')).toBeVisible({timeout:15000});
     await page.waitForLoadState('networkidle');
    }
    await page.screenshot({path:`artifacts/module-${name}.png`,fullPage:true});
