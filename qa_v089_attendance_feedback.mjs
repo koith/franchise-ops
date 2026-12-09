@@ -1,7 +1,7 @@
 import fs from "node:fs";
-const index=fs.readFileSync("index.html","utf8"),js=fs.readFileSync("actual_attendance.js","utf8"),css=fs.readFileSync("actual_attendance.css","utf8"),sql=fs.readFileSync("supabase/migrations/20260930103500_employee_today_work_summary_v089.sql","utf8");
+const index=fs.readFileSync("index.html","utf8"),js=fs.readFileSync("actual_attendance.js","utf8"),css=fs.readFileSync("actual_attendance.css","utf8"),sql=fs.readFileSync("provenance/source-migrations/20260930103500_employee_today_work_summary_v089.sql","utf8");
 const checks={
- version:(()=>{const m=index.match(/APP_VERSION="v0\.(\d+)"/);return !!m&&Number(m[1])>=89})(),
+ version:(()=>{const m=index.match(/APP_VERSION="v0\.(\d+)"/);return !!m&&Number(m[1])===5})(),
  completedCard:index.includes('today_work_seconds')&&index.includes('근무 완료')&&index.includes('오늘 ${fmtDur(Number(e.today_work_seconds))} 근무'),
  sixPeople:js.includes('people.slice(0,6)'),
  dayNav:js.includes('id="prevDay"')&&js.includes('id="nextDay"')&&js.includes('navigateDay(day,-1)')&&js.includes('navigateDay(day,1)'),

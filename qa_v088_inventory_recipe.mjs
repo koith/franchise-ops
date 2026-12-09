@@ -3,7 +3,7 @@ const assert=(v,m)=>{if(!v)throw new Error(m)};
 const index=fs.readFileSync("index.html","utf8");
 const ops=fs.readFileSync("operations_v1.js","utf8");
 const recipe=fs.readFileSync("recipe_access_v220.js","utf8");
-const migration=fs.readFileSync("supabase/migrations/20260930061424_inventory_unit_config_admin_v088.sql","utf8");
+const migration=fs.readFileSync("provenance/source-migrations/20260930061424_inventory_unit_config_admin_v088.sql","utf8");
 const vm=index.match(/APP_VERSION="v0\.(\d+)"/);assert(vm&&Number(vm[1])>=88,"v0.88+ missing");
 assert(index.includes('admin_store_inventory_overview_v3'),"store-isolated inventory v3 RPC missing");
 assert(index.includes('admin_store_inventory_unit_config_save'),"store-isolated unit config save RPC missing");
