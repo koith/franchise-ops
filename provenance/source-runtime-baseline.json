@@ -1,0 +1,13 @@
+{
+  "source": "koith/attendance-proto",
+  "sha": "2c5b992326f0c638248d8e81b2e749c33d2cb849",
+  "version": "v0.392",
+  "previous_sha": "e0a39bc839d766f32418fad0354a640a411cc37f",
+  "destination_version": "v0.05",
+  "conflicts": [
+    "index.html",
+    "operations_v1.js",
+    "operations_reference_ui_v208.js",
+    "actual_attendance.js"
+  ]
+}
